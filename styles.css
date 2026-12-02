@@ -416,51 +416,6 @@ body { margin: 0; min-height: 100vh; }
   .contact-form { border-inline-start: 0; padding-inline-start: 0; }
 }
 
-.site-footer {
-  border-top: 1px solid var(--ink);
-  padding: clamp(32px, 4vw, 72px) 5vw 24px;
-  position: relative;
-}
-.site-footer::after {
-  position: absolute;
-  inset: auto 0 0 auto;
-  inline-size: min(4vw, 52px);
-  aspect-ratio: 1;
-  background: var(--orchid-tint);
-  clip-path: polygon(100% 0, 100% 100%, 0 100%);
-  pointer-events: none;
-  content: "";
-}
-.footer-main {
-  display: grid;
-  grid-template-columns: auto auto minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(20px, 4vw, 56px);
-}
-.footer-identity { font-size: clamp(22px, 3vw, 56px); }
-.footer-links { grid-area: auto; }
-.footer-meta {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px 24px;
-  margin-top: clamp(24px, 4vw, 56px);
-  padding-top: 16px;
-  border-top: 1px solid var(--ink);
-}
-@media (max-width: 760px) {
-  .footer-main { grid-template-columns: minmax(0, 1fr) auto; }
-  .footer-identity { grid-column: 1 / -1; }
-  .footer-links {
-    grid-column: 1;
-    grid-row: auto;
-    flex-direction: column;
-    gap: 12px;
-    padding: 0;
-    border: 0;
-  }
-}
-
 .quiz-link {
   display: inline-flex;
   align-items: center;
