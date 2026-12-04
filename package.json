@@ -1,0 +1,14 @@
+{
+  "name": "fsaa-website",
+  "private": true,
+  "scripts": {
+    "build:story": "esbuild scripts/hero-story.js --bundle --minify --format=esm --legal-comments=inline --outfile=assets/hero-story.js"
+  },
+  "dependencies": {
+    "gsap": "3.15.1",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

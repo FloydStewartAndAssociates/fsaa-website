@@ -5,46 +5,87 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>FSaA | Homepage draft</title>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="footer.css">
+  <link rel="stylesheet" href="styles.css?v=contact-footer">
+  <link rel="stylesheet" href="footer.css?v=plum-footer">
+  <link rel="stylesheet" href="intro.css?v=pink-trace">
 </head>
 <body id="fsaa-page-top">
   <header class="site-header" id="top">
     <div class="navbar">
       <a class="identity" href="./" aria-label="Floyd Stewart &amp; Associates home">
-        <img src="assets/fsaa-logo.png" alt="" width="56" height="40">
-        <span>Floyd Stewart<br>&amp; Associates</span>
+        Floyd Stewart &amp; Associates
       </a>
       <nav class="nav-links" aria-label="Main navigation">
         <a href="#about">About</a>
-        <a href="#brands">Our brands</a>
+        <a href="#brands">Our Brands</a>
+        <a href="#insights">Insights</a>
+        <a href="#contact">Contact</a>
       </nav>
-      <a class="nav-cta" href="#contact">Start a conversation <span class="arrow" aria-hidden="true">↗</span></a>
+      <a class="nav-cta" href="#contact">Start a conversation <span class="arrow" aria-hidden="true">→</span></a>
     </div>
   </header>
   <main>
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <h1 id="hero-title">Maximising<br>success.<br>Unlocking <span>growth.</span></h1>
-        <div class="hero-intro">
-          <p>We bring together entrepreneurship, practical expertise and fresh thinking to explore business challenges, develop opportunities and support new ventures.</p>
-          <a class="hero-cta" href="#about">Discover FSaA <span aria-hidden="true">↗</span></a>
-        </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg class="hero-composition" viewBox="0 56 1122 454" preserveAspectRatio="none" focusable="false">
+          <defs>
+            <clipPath id="hero-portrait-cut">
+              <path d="M0 261 V56 H1122 V267 C941 343 794 389 646 354 C599 343 558 328 516 313 C341 252 141 226 0 261Z"/>
+            </clipPath>
+            <clipPath id="hero-tie-cut">
+              <path d="M513 295 H605 V437 L557 482 L511 438Z"/>
+            </clipPath>
+            <clipPath id="hero-tie-emblem-area">
+              <rect x="526" y="387" width="64" height="49" rx="4"/>
+            </clipPath>
+            <linearGradient id="hero-ivory" x2="0.83" y2="1">
+              <stop stop-color="#f6efe4"/>
+              <stop offset="1" stop-color="#ece1d2"/>
+            </linearGradient>
+            <linearGradient id="hero-cream-fade" x2="0" y2="1">
+              <stop stop-color="#f8ebdf" stop-opacity="0"/>
+              <stop offset="1" stop-color="#f8ebdf"/>
+            </linearGradient>
+            <linearGradient id="hero-pink" x1=".3" y1="1" x2="1" y2="0">
+              <stop stop-color="#efd6fa"/>
+              <stop offset="1" stop-color="#ef53b7"/>
+            </linearGradient>
+            <linearGradient id="hero-purple" x1=".46" y1="1" x2="1" y2="0">
+              <stop stop-color="#f3e6fb"/>
+              <stop offset="1" stop-color="#6720a8"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="56" width="1122" height="454" fill="url(#hero-ivory)"/>
+          <image href="assets/hero-marketing.webp" x="0" y="56" width="1122" height="427" clip-path="url(#hero-portrait-cut)"/>
+          <path d="M0 507 C270 531 529 514 721 441 C875 382 1017 299 1122 306 V510 H0Z" fill="url(#hero-pink)"/>
+          <path d="M326 510 C564 521 728 472 862 420 C966 381 1035 356 1122 369 V510Z" fill="url(#hero-purple)"/>
+          <rect x="0" y="473" width="1122" height="37" fill="url(#hero-cream-fade)"/>
+          <path class="hero-tie-shadow" d="M514 323 L603 344 V437 L557 480 L513 437Z"/>
+          <g clip-path="url(#hero-tie-cut)">
+            <image href="assets/hero-marketing.webp" x="0" y="56" width="1122" height="427"/>
+            <g clip-path="url(#hero-tie-emblem-area)">
+              <image href="assets/hero-marketing.webp" x="0" y="112" width="1122" height="427"/>
+            </g>
+          </g>
+        </svg>
+        <div class="hero-emblem-stage" aria-hidden="true"></div>
+        <img class="hero-tie-logo" src="assets/fsaa-emblem.svg" alt="" width="350" height="208">
       </div>
-      <div class="hero-visual">
-        <img src="assets/hero-worktable.webp" fetchpriority="high" alt="Two collaborators sketching ideas at a worktable">
+      <div class="hero-copy">
+        <h1 id="hero-title">Maximising success.<br>Unlocking growth.</h1>
+        <p class="hero-lead">We bring together entrepreneurship, practical expertise and fresh thinking to explore business challenges, develop opportunities and support new ventures.</p>
+        <a class="hero-cta" href="#about">Explore FSaA <span aria-hidden="true">→</span></a>
       </div>
     </section>
     <section class="about" id="about" aria-labelledby="about-title">
-      <div class="about-heading">
-        <div>
+      <div class="about-skyward">
+        <div class="about-copy">
           <p class="about-label">Who we are</p>
           <h2 id="about-title">A business built around opportunities.</h2>
+          <p class="about-intro">Floyd Stewart &amp; Associates is a business development, transformation and operating company. We explore opportunities through research, collaboration, testing and responsible development.</p>
         </div>
-        <p class="about-intro">Floyd Stewart &amp; Associates is a business development, transformation and operating company. We explore opportunities through research, collaboration, testing and responsible development.</p>
-      </div>
-      <div class="about-visual">
-        <img src="assets/about-workshop.webp" loading="lazy" decoding="async" alt="Colleagues discussing ideas during a strategy workshop" width="1536" height="512">
+        <img class="about-visual" src="assets/about-skyward.webp" loading="lazy" decoding="async" alt="" width="547" height="288">
+        <div class="about-tower-tip" aria-hidden="true"></div>
       </div>
       <dl class="capabilities">
         <div>
@@ -68,77 +109,57 @@
     <section class="brands" id="brands" aria-labelledby="brands-title">
       <div class="about-heading">
         <div>
-          <p class="about-label">Our brands</p>
-          <h2 id="brands-title">Explore our projects &amp; brands.</h2>
+          <p class="about-label">Our Brands</p>
+          <h2 id="brands-title">Explore Our Brands</h2>
         </div>
-        <p class="about-intro">Explore the different experiences and ideas taking shape.</p>
+        <p class="about-intro">A growing portfolio of brands and initiatives, each designed to explore ideas, solve real challenges and create new opportunities.</p>
       </div>
-      <div class="brand-featured">
-        <details class="brand-project">
-          <summary>
-            <img class="brand-photo" src="assets/work-patterns.webp" loading="lazy" decoding="async" alt="">
-            <span class="brand-caption">
-              <span class="brand-name">Work Patterns</span>
-              <span class="brand-description">Discover your workplace personality</span>
-              <span class="arrow" aria-hidden="true">→</span>
-            </span>
-          </summary>
-          <p class="brand-detail">A short experience exploring how people approach work.</p>
-          <a class="quiz-link" href="quizzes/work-patterns.html">Take the Work Patterns quiz <span aria-hidden="true">↗</span></a>
-        </details>
-        <details class="brand-project">
-          <summary>
-            <img class="brand-photo" src="assets/food-study.webp" loading="lazy" decoding="async" alt="">
-            <span class="brand-caption">
-              <span class="brand-name">Everyday Food Study</span>
-              <span class="brand-description">Explore your everyday food choices</span>
-              <span class="arrow" aria-hidden="true">→</span>
-            </span>
-          </summary>
-          <p class="brand-detail">A short experience exploring everyday food choices.</p>
-          <a class="quiz-link" href="quizzes/everyday-food-study.html">Take the Everyday Food Study quiz <span aria-hidden="true">↗</span></a>
-        </details>
+      <div class="brand-carousel">
+        <button class="brand-prev" type="button" aria-label="Previous brand" aria-controls="brand-track" hidden>‹</button>
+        <ul class="brand-track" id="brand-track" aria-label="Brand showcase" tabindex="0">
+          <li class="brand-slide">
+            <a class="brand-card" href="quizzes/work-patterns.html">
+              <img src="assets/work-patterns.webp" loading="lazy" decoding="async" alt="">
+              <span class="brand-card-copy">
+                <span><strong>Work Patterns</strong><small>People, places and productivity.</small></span>
+                <span class="brand-card-arrow" aria-hidden="true">→</span>
+              </span>
+            </a>
+          </li>
+          <li class="brand-slide">
+            <a class="brand-card" href="quizzes/everyday-food-study.html">
+              <img src="assets/food-study.webp" loading="lazy" decoding="async" alt="">
+              <span class="brand-card-copy">
+                <span><strong>Everyday Food Study</strong><small>Exploring everyday food choices and experiences.</small></span>
+                <span class="brand-card-arrow" aria-hidden="true">→</span>
+              </span>
+            </a>
+          </li>
+          <li class="brand-slide">
+            <div class="brand-card">
+              <span class="brand-card-copy"><span><strong>Ziame Stewart</strong><small>A music and performance brand.</small></span></span>
+            </div>
+          </li>
+          <li class="brand-slide">
+            <div class="brand-card">
+              <span class="brand-card-copy"><span><strong>Streaming &amp; media</strong><small>Potential connected activity. Direction still to be confirmed.</small></span></span>
+            </div>
+          </li>
+          <li class="brand-slide" id="insights">
+            <div class="brand-card">
+              <span class="brand-card-copy"><span><strong>Floyd &amp; entrepreneurship</strong><small>Proposed founder-led insights and experiences.</small></span></span>
+            </div>
+          </li>
+        </ul>
+        <button class="brand-next" type="button" aria-label="Next brand" aria-controls="brand-track" hidden>›</button>
       </div>
-      <div class="brand-more">
-        <details class="brand-project">
-          <summary>
-            <span class="brand-caption">
-              <span class="brand-name">Ziame Stewart</span>
-              <span class="arrow" aria-hidden="true">→</span>
-            </span>
-          </summary>
-          <p class="brand-detail">A music and performance brand.</p>
-        </details>
-        <details class="brand-project">
-          <summary>
-            <span class="brand-caption">
-              <span class="brand-name">Streaming &amp; media</span>
-              <span class="arrow" aria-hidden="true">→</span>
-            </span>
-          </summary>
-          <p class="brand-detail">Potential connected activity. Direction still to be confirmed.</p>
-        </details>
-        <details class="brand-project">
-          <summary>
-            <span class="brand-caption">
-              <span class="brand-name">Floyd &amp; entrepreneurship</span>
-              <span class="arrow" aria-hidden="true">→</span>
-            </span>
-          </summary>
-          <p class="brand-detail">Proposed founder-led insights and experiences.</p>
-        </details>
-      </div>
+      <div class="brand-dots" aria-label="Brand carousel positions"></div>
     </section>
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <div class="contact-copy">
-        <p class="about-label">Get in touch</p>
-        <h2 id="contact-title">Have a business challenge or opportunity worth discussing?</h2>
-        <p>Whether you’re exploring a business idea, facing a challenge, or interested in working together, we’d like to hear what you’re considering.</p>
-      </div>
-      <div class="contact-visual">
-        <div class="contact-photo">
-          <img src="assets/contact-desk.webp" alt="" width="1200" height="800" loading="lazy" decoding="async">
-        </div>
+        <p class="about-label">Let’s work together</p>
+        <h2 id="contact-title">Start a Conversation.</h2>
+        <p>Have a business challenge, idea or opportunity? Let’s explore how we can work together.</p>
         <button type="button" class="feedback-trigger" id="open-feedback">Answer 3 optional questions <span aria-hidden="true">→</span></button>
       </div>
       <form class="contact-form" id="enquiry-form">
@@ -161,7 +182,7 @@
       </form>
     </section>
   </main>
-  <script src="footer.js"></script>
+  <script src="footer.js?v=plum-footer"></script>
   <dialog id="feedback" aria-labelledby="feedback-title">
     <form method="dialog">
       <button class="feedback-close" value="cancel" formnovalidate aria-label="Close feedback">×</button>
@@ -173,6 +194,26 @@
       <button class="contact-submit" value="done">Done</button>
     </form>
   </dialog>
+  <dialog id="site-intro" class="site-intro" aria-label="FSaA introduction">
+    <div class="intro-curtain" aria-hidden="true">
+      <div class="intro-orbits"></div>
+    </div>
+    <div class="intro-emblem" aria-hidden="true">
+      <div class="intro-emblem-sweep"></div>
+    </div>
+  </dialog>
+  <script src="intro.js?v=pink-trace" defer></script>
+  <script type="module">
+    const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+    function loadStory() {
+      if (!motion.matches) return;
+      motion.removeEventListener('change', loadStory);
+      import('./assets/hero-story.js?v=homepage-chapters').then(({ startHeroStory }) => startHeroStory()).catch(() => {});
+    }
+    motion.addEventListener('change', loadStory);
+    loadStory();
+  </script>
+  <script src="brands.js" defer></script>
   <script src="contact.js" defer></script>
 </body>
 </html>

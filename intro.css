@@ -1,0 +1,110 @@
+.site-intro {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  color: var(--cream);
+}
+.site-intro::backdrop { background: transparent; }
+html:has(.site-intro[open]) { overflow: hidden; }
+
+.intro-curtain {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 62% 38%, #ae237640, transparent 44%),
+    radial-gradient(ellipse at 36% 62%, #7130a548, transparent 48%),
+    #13061c;
+  animation: intro-reveal 1.85s ease both;
+}
+
+.intro-orbits {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: min(84vw, 960px, 142vh);
+  aspect-ratio: 1.75;
+  transform: translate(-50%, -50%) rotate(-16deg);
+  border: 1px solid #f787d35e;
+  border-radius: 50%;
+  box-shadow: inset 0 0 28px #e65bc41a, 0 0 34px #e65bc423;
+  animation: intro-orbit 1.85s cubic-bezier(.22,.75,.25,1) both;
+}
+
+.intro-orbits::before,
+.intro-orbits::after {
+  content: "";
+  position: absolute;
+  border-radius: inherit;
+}
+.intro-orbits::before {
+  inset: 8%;
+  border: 1px solid #dd91ff45;
+  transform: rotate(25deg);
+}
+.intro-orbits::after {
+  inset: -1px;
+  border: 1px solid transparent;
+  border-top-color: #ffabdf;
+  border-bottom-color: #bc6aff9e;
+  filter: drop-shadow(0 0 7px #ec53b9);
+  clip-path: polygon(0 0, 68% 0, 36% 100%, 100% 100%, 100% 66%, 0 32%);
+}
+
+.intro-emblem {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(150px, 28vw, 350px);
+  aspect-ratio: 350 / 208;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  mask: url("assets/fsaa-emblem.svg") center / contain no-repeat;
+  background: #ed55b9;
+  animation: intro-pink 1.85s linear both;
+}
+
+.intro-emblem-sweep {
+  position: absolute;
+  inset: -90%;
+  background: conic-gradient(transparent 0deg, #ff72d52e 19deg, #ff85df 35deg, #fff4fc 43deg, transparent 52deg);
+  animation: intro-trace 1.17s linear both;
+}
+
+.intro-replay {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@keyframes intro-reveal {
+  0%, 58% { opacity: 1; }
+  94%, 100% { opacity: 0; }
+}
+@keyframes intro-pink {
+  0% { opacity: .35; }
+  15%, 60% { opacity: 1; background-color: #ed55b9; }
+  100% { background-color: #ed55b9; }
+}
+@keyframes intro-orbit {
+  from { opacity: 0; transform: translate(-50%, -50%) rotate(-31deg) scale(.72); }
+  26%, 57% { opacity: 1; }
+  to { opacity: 0; transform: translate(-50%, -50%) rotate(-10deg) scale(1.29); }
+}
+@keyframes intro-trace {
+  0% { opacity: 0; transform: rotate(-44deg); }
+  10%, 82% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(316deg); }
+}
+
+body:has(.site-intro[open]) .hero-tie-logo { opacity: 0; }

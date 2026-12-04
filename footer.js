@@ -4,12 +4,13 @@
   script.insertAdjacentHTML("beforebegin", `<footer class="site-footer" id="footer">
     <div class="footer-main">
       <a class="footer-identity" href="#fsaa-page-top">
-        <img src="${new URL('assets/fsaa-logo.png', base)}" alt="" width="56" height="40">
-        <span>Floyd Stewart &amp;<br>Associates</span>
+        <img src="${new URL('assets/fsaa-emblem.svg', base)}" alt="" width="48" height="29">
+        <span>Floyd Stewart &amp; Associates</span>
       </a>
       <nav class="footer-links" aria-label="Footer navigation">
         <a href="${new URL('./#about', base)}">About</a>
-        <a href="${new URL('./#brands', base)}">Our brands</a>
+        <a href="${new URL('./#brands', base)}">Our Brands</a>
+        <a href="${new URL('./#insights', base)}">Insights</a>
         <a href="${new URL('./#contact', base)}">Contact</a>
       </nav>
       <a class="footer-top" href="#fsaa-page-top">Back to top <span class="footer-arrow" aria-hidden="true">↑</span></a>
