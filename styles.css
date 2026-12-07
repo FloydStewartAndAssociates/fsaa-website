@@ -621,3 +621,39 @@ body:has(.site-intro[open]) .hero-emblem-stage { visibility: hidden; }
   .navbar { padding-inline: 8px; gap: 4px 8px; }
   .navbar .nav-cta { padding-inline: .55em; }
 }
+
+/* Reprise the intro's cyan edge on the existing chapter rules. */
+.hero-lead::before, .about-label::after {
+  background: linear-gradient(90deg, #861bba, var(--orchid) 63%, #327e9b);
+}
+
+.about-label::after {
+  flex: 0 0 48px;
+  height: 2px;
+  border: 0;
+}
+
+.brands .about-label::after {
+  background: linear-gradient(90deg, var(--orchid), #93e3f5);
+}
+
+.site-footer .footer-meta {
+  border-top-color: transparent;
+  background: linear-gradient(90deg, #ed72c1, #93e3f5 72px, #e5b7dc52 126px) top / 100% 1px no-repeat;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .about-label::after {
+      transform-origin: left;
+      animation: chapter-rule-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+
+    @keyframes chapter-rule-reveal {
+      from { transform: scaleX(.28); }
+      to { transform: scaleX(1); }
+    }
+  }
+}

@@ -19,42 +19,17 @@ html:has(.site-intro[open]) { overflow: hidden; }
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse at 62% 38%, #ae237640, transparent 44%),
-    radial-gradient(ellipse at 36% 62%, #7130a548, transparent 48%),
-    #13061c;
-  animation: intro-reveal 1.85s ease both;
+    radial-gradient(ellipse at 52% 47%, #14465b, transparent 53%),
+    radial-gradient(ellipse at 72% 72%, #31184d, transparent 60%),
+    #080f20;
+  animation: intro-reveal 2.35s ease both;
 }
 
 .intro-orbits {
   position: absolute;
-  inset: 50% auto auto 50%;
-  width: min(84vw, 960px, 142vh);
-  aspect-ratio: 1.75;
-  transform: translate(-50%, -50%) rotate(-16deg);
-  border: 1px solid #f787d35e;
-  border-radius: 50%;
-  box-shadow: inset 0 0 28px #e65bc41a, 0 0 34px #e65bc423;
-  animation: intro-orbit 1.85s cubic-bezier(.22,.75,.25,1) both;
-}
-
-.intro-orbits::before,
-.intro-orbits::after {
-  content: "";
-  position: absolute;
-  border-radius: inherit;
-}
-.intro-orbits::before {
-  inset: 8%;
-  border: 1px solid #dd91ff45;
-  transform: rotate(25deg);
-}
-.intro-orbits::after {
-  inset: -1px;
-  border: 1px solid transparent;
-  border-top-color: #ffabdf;
-  border-bottom-color: #bc6aff9e;
-  filter: drop-shadow(0 0 7px #ec53b9);
-  clip-path: polygon(0 0, 68% 0, 36% 100%, 100% 100%, 100% 66%, 0 32%);
+  inset: 0;
+  background: repeating-linear-gradient(0deg, transparent 0 5px, #74cce80c 5px 6px);
+  mask-image: radial-gradient(ellipse at center, #000, transparent 72%);
 }
 
 .intro-emblem {
@@ -65,16 +40,89 @@ html:has(.site-intro[open]) { overflow: hidden; }
   aspect-ratio: 350 / 208;
   transform: translate(-50%, -50%);
   pointer-events: none;
+}
+
+.intro-emblem-mark {
+  position: absolute;
+  inset: 0;
   mask: url("assets/fsaa-emblem.svg") center / contain no-repeat;
   background: #ed55b9;
-  animation: intro-pink 1.85s linear both;
+  animation: intro-pink 2.35s linear both;
+}
+
+/* The rings share the emblem's flight, but stay outside the logo mask. */
+.intro-signal {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 161%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  animation: intro-signal-reveal 2.35s ease both;
+}
+
+.intro-wireframe,
+.intro-dial {
+  position: absolute;
+}
+
+.intro-wireframe {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: #87ddf3;
+  stroke-width: .45;
+  opacity: .44;
+  animation: intro-wireframe-turn 1.65s ease-out both;
+}
+
+.intro-dial {
+  inset: 13%;
+  border-radius: 50%;
+  background: conic-gradient(
+    #88e4fc 0deg 62deg, transparent 65deg 86deg,
+    #88e4fc 89deg 164deg, transparent 167deg 187deg,
+    #6ecdeb 190deg 259deg, transparent 262deg 287deg,
+    #88e4fc 290deg 335deg, transparent 338deg
+  );
+  mask-image: radial-gradient(closest-side, transparent 61%, #000 62% 65%, transparent 66% 74%, #000 75% 78%, transparent 79% 86%, #000 87% 94%, transparent 95%);
+  animation: intro-signal-turn 1.8s cubic-bezier(.2,.65,.35,1) both;
+}
+
+.intro-signal::after {
+  position: absolute;
+  inset: 47% -42% auto;
+  height: 6%;
+  background: radial-gradient(ellipse, #e2faff, #6bd9f77a 18%, #65cce81f 45%, transparent 72%);
+  animation: intro-signal-light 2.35s ease both;
+  content: "";
+}
+
+@keyframes intro-signal-reveal {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.52); }
+  24%, 60% { opacity: .95; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.1); }
+}
+
+@keyframes intro-wireframe-turn {
+  from { transform: rotate(-26deg); }
+  to { transform: rotate(26deg); }
+}
+
+@keyframes intro-signal-turn {
+  from { transform: rotate(-72deg); }
+  to { transform: rotate(155deg); }
+}
+
+@keyframes intro-signal-light {
+  0%, 30%, 76%, 100% { opacity: 0; transform: scaleX(.3); }
+  44% { opacity: .84; transform: scaleX(1); }
 }
 
 .intro-emblem-sweep {
   position: absolute;
   inset: -90%;
   background: conic-gradient(transparent 0deg, #ff72d52e 19deg, #ff85df 35deg, #fff4fc 43deg, transparent 52deg);
-  animation: intro-trace 1.17s linear both;
+  animation: intro-trace 1.17s .46s linear both;
 }
 
 .intro-replay {
@@ -92,14 +140,8 @@ html:has(.site-intro[open]) { overflow: hidden; }
   94%, 100% { opacity: 0; }
 }
 @keyframes intro-pink {
-  0% { opacity: .35; }
-  15%, 60% { opacity: 1; background-color: #ed55b9; }
-  100% { background-color: #ed55b9; }
-}
-@keyframes intro-orbit {
-  from { opacity: 0; transform: translate(-50%, -50%) rotate(-31deg) scale(.72); }
-  26%, 57% { opacity: 1; }
-  to { opacity: 0; transform: translate(-50%, -50%) rotate(-10deg) scale(1.29); }
+  0%, 26% { opacity: 0; }
+  48%, 100% { opacity: 1; background-color: #ed55b9; }
 }
 @keyframes intro-trace {
   0% { opacity: 0; transform: rotate(-44deg); }

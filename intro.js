@@ -4,7 +4,7 @@
   const tie = document.querySelector('.hero-tie-logo');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const seenKey = 'fsaa-trace-intro-seen';
-  const duration = 1850;
+  const duration = 2350;
   let flight;
   let trigger;
   let originalScroll;
@@ -31,7 +31,7 @@
     const from = 'translate(-50%, -50%)';
     flight = emblem.animate([
       { transform: from, offset: 0 },
-      { transform: from, offset: .55, easing: 'cubic-bezier(.45, 0, .22, 1)' },
+      { transform: from, offset: .65, easing: 'cubic-bezier(.45, 0, .22, 1)' },
       { transform: `${from} translate(${x}px, ${y}px) scale(${target.width / start.width})` },
     ], { duration, fill: 'forwards' });
     flight.onfinish = () => intro.close();
