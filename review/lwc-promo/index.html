@@ -1,136 +1,63 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow">
-  <title>Look Who’s Cooking | Coming soon</title>
-  <link rel="stylesheet" href="promo.css?v=launch-footer">
-</head>
-<body>
-  <main>
-  <div class="launch" id="top">
-    <header class="launch-nav">
-      <a class="wordmark" href="#top" aria-label="Look Who’s Cooking home">LWC</a>
-      <nav aria-label="Main navigation">
-        <span class="contact" role="link" aria-disabled="true">Contact us</span>
-      </nav>
-    </header>
-
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-art" role="img" aria-label="Overlapping photographs of roast chicken, vegetables, seasoned rice, and tomato salad."></div>
-      <div class="hero-copy">
-        <p class="eyebrow">Coming soon</p>
-        <h1 id="hero-title">Good food.<br><span>Everyday<br> moments.</span></h1>
-        <p class="lead">Something exciting is closer than you think.</p>
-        <div class="actions">
-          <span class="contact" role="link" aria-disabled="true">Contact us</span>
-          <a class="keep-looking" href="#discover">Keep looking <span aria-hidden="true">↓</span></a>
-        </div>
-      </div>
-    </section>
-
-    <div class="launch-wave" aria-hidden="true"></div>
-  </div>
-  <section class="discover" id="discover" aria-labelledby="discover-title">
-    <div class="discover-copy">
-      <div class="discover-intro">
-        <p class="eyebrow">Everyday food, local experiences</p>
-        <h2 id="discover-title">Is something missing <span>from your local food scene?</span></h2>
-      </div>
-      <div class="discover-details">
-        <p class="discover-description">A favourite dinner, something easy after a busy day, or a meal shared around a table. The foods we enjoy can make ordinary moments feel special.</p>
-        <button class="contact discover-share" id="share-experience" type="button">Share your experience <span aria-hidden="true">→</span></button>
-        <p class="experience-status" role="status" id="experience-status"></p>
-      </div>
-    </div>
-    <div class="discover-photo">
-      <img src="assets/shared-table-reference.png" alt="An overhead view of people sharing roast vegetables, chicken, rice, and bread around a table." width="1672" height="941" loading="lazy">
-    </div>
-  </section>
-  <section class="updates" id="updates" aria-labelledby="updates-title">
-    <div class="updates-copy">
-      <p class="eyebrow">Stay in the loop</p>
-      <h2 id="updates-title">Curious about LWC?</h2>
-      <p class="updates-description">Get occasional updates from Look Who’s Cooking.</p>
-    </div>
-    <form class="updates-form" id="updates-form" autocomplete="off">
-      <label class="updates-label" for="updates-email">Email for future LWC updates</label>
-      <input id="updates-email" type="email" placeholder="you@example.com" maxlength="254" aria-describedby="updates-note" required>
-      <label class="updates-consent">
-        <input type="checkbox" required>
-        <span>I’d like to receive future LWC updates.</span>
-      </label>
-      <button class="contact updates-submit" type="submit">I’m interested <span aria-hidden="true">→</span></button>
-      <p class="updates-note" id="updates-note">Demo only. Use a sample email address.</p>
-      <p class="experience-status updates-note" id="updates-status" role="status"></p>
-    </form>
-  </section>
-  </main>
-  <footer class="launch-footer" id="footer">
-    <div class="footer-brand">
-      <a class="wordmark" href="#top" aria-label="Look Who’s Cooking home">LWC</a>
-      <p>Good food. Everyday moments. · Coming soon.</p>
-    </div>
-    <nav aria-label="Footer navigation">
-      <a href="#share-experience" data-open-experience>Share your experience</a>
-      <a href="#top">Back to top <span class="footer-arrow" aria-hidden="true">↑</span></a>
-    </nav>
-  </footer>
-  <dialog class="experience" id="experience" aria-labelledby="experience-title">
-    <form method="dialog" class="experience-close">
-      <button aria-label="Close questionnaire" type="submit">×</button>
-    </form>
-    <h2 id="experience-title">Tell us what you think.</h2>
-    <p>We're interested in learning about local food preferences and experiences.</p>
-    <form method="dialog" id="experience-form" autocomplete="off">
-
-<div class="field"><label for="meal">1. Is there a meal you wish you could find locally? <span class="optional">(optional)</span></label><input class="text-input" id="meal" maxlength="120" name="meal" placeholder="A meal that comes to mind" type="text"/></div>
-<fieldset><legend>2. How easy is it to find that meal nearby?</legend><div class="choice-grid">
-<label class="choice"><input name="availability" type="radio" value="Very easy"/><span>Very easy</span></label>
-<label class="choice"><input name="availability" type="radio" value="Somewhat easy"/><span>Somewhat easy</span></label>
-<label class="choice"><input name="availability" type="radio" value="Difficult"/><span>Difficult</span></label>
-<label class="choice"><input name="availability" type="radio" value="I haven't looked"/><span>I haven't looked</span></label></div></fieldset>
-<fieldset><legend>3. How often have you looked for that meal recently?</legend><div class="choice-grid">
-<label class="choice"><input name="frequency" type="radio" value="Never"/><span>Never</span></label>
-<label class="choice"><input name="frequency" type="radio" value="Once"/><span>Once</span></label>
-<label class="choice"><input name="frequency" type="radio" value="A few times"/><span>A few times</span></label>
-<label class="choice"><input name="frequency" type="radio" value="Often"/><span>Often</span></label></div></fieldset>
-<div class="field"><label for="area">4. What town or area are you in? <span class="optional">(optional)</span></label><input class="text-input" id="area" maxlength="80" name="area" placeholder="Town or general area (no full address)" type="text"/></div>
-<button class="contact" type="submit" value="finished">Share My Experience <span aria-hidden="true">→</span></button>
-<p class="note">This is a demonstration only. Answers are not sent or saved. Please don't enter real personal information.</p>
-    </form>
-  </dialog>
-  <script>
-    const questionnaire = document.getElementById('experience');
-    const form = document.getElementById('experience-form');
-    const status = document.getElementById('experience-status');
-
-    document.querySelectorAll('[data-open-experience]').forEach(trigger => {
-      trigger.addEventListener('click', event => {
-        event.preventDefault();
-        questionnaire.returnValue = '';
-        status.textContent = '';
-        questionnaire.showModal();
-      });
-    });
-
-    questionnaire.addEventListener('close', () => {
-      if (questionnaire.returnValue === 'finished') {
-        form.reset();
-        status.textContent = 'Thanks for trying the questionnaire.';
-      }
-    });
-
-    const updatesForm = document.getElementById('updates-form');
-    const updatesStatus = document.getElementById('updates-status');
-
-    updatesForm.addEventListener('input', () => { updatesStatus.textContent = ''; });
-    updatesForm.addEventListener('submit', event => {
-      event.preventDefault();
-      updatesForm.reset();
-      updatesStatus.textContent = 'Thanks for trying the signup preview. No email or preferences were saved.';
-    });
-  </script>
-</body>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>LWC | Reviewer access</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100svh; display: grid; place-items: center; background: #faf7ff; color: #21144b; font: 1rem/1.5 system-ui, sans-serif; }
+  main { width: min(26rem, calc(100% - 2rem)); padding: 2rem; border: 1px solid #ded1ee; border-radius: 16px; background: white; }
+  h1 { margin: 0 0 .4em; font-size: 1.6rem; line-height: 1.2; }
+  label, input { display: block; }
+  input { width: 100%; margin: .4rem 0 1rem; padding: .65rem; border: 1px solid #675779; border-radius: 8px; font: inherit; }
+  button { border: 0; border-radius: 8px; background: #3b079e; color: white; padding: .65rem 1rem; font: inherit; cursor: pointer; }
+  [role=status]:empty { margin: 0; }
+  iframe { position: fixed; inset: 0; border: 0; width: 100%; height: 100%; background: white; }
+</style>
+<main>
+  <h1>LWC promotional preview</h1>
+  <p>Enter your reviewer access code to open this preview.</p>
+  <form>
+    <label for="code">Access code</label>
+    <input id="code" type="password" autocomplete="off" required>
+    <button type="submit">Open preview</button>
+  </form>
+  <p id="status" role="status"></p>
+</main>
+<script>
+  const form = document.querySelector('form');
+  const button = form.querySelector('button');
+  const status = document.getElementById('status');
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const code = document.getElementById('code').value.trim();
+    if (!/^[A-Za-z0-9_-]{43}$/.test(code)) {
+      status.textContent = 'Check your access code and try again.';
+      return;
+    }
+    button.disabled = true;
+    status.textContent = 'Opening preview…';
+    try {
+      const response = await fetch('preview.enc');
+      if (!response.ok) throw new Error('fetch');
+      const encrypted = new Uint8Array(await response.arrayBuffer());
+      const bytes = Uint8Array.from(atob(code.replace(/-/g, '+').replace(/_/g, '/') + '='), ch => ch.charCodeAt(0));
+      const key = await crypto.subtle.importKey('raw', bytes, 'AES-GCM', false, ['decrypt']);
+      const page = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: encrypted.subarray(0, 12) }, key, encrypted.subarray(12));
+      const frame = document.createElement('iframe');
+      frame.title = 'LWC promotional preview';
+      frame.setAttribute('sandbox', 'allow-scripts allow-forms');
+      frame.src = URL.createObjectURL(new Blob([page], { type: 'text/html;charset=utf-8' }));
+      frame.addEventListener('load', () => URL.revokeObjectURL(frame.src), { once: true });
+      form.reset();
+      document.querySelector('main').replaceWith(frame);
+    } catch (error) {
+      status.textContent = error.name === 'OperationError'
+        ? 'That access code did not work. Try again.'
+        : 'The preview could not load. Refresh and try again.';
+      button.disabled = false;
+    }
+  });
+</script>
 </html>

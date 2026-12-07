@@ -1,159 +1,63 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow">
-  <title>SCV | Coming soon — internal preview</title>
-  <link rel="stylesheet" href="promo.css?v=launch-footer">
-</head>
-<body>
-<header class="promo-header" id="top">
-  <div class="promo-navbar">
-    <a class="promo-wordmark" href="#top" aria-label="SnapshotCV home"><img src="assets/snapshotcv-transparent-wordmark.png" alt=""></a>
-    <nav aria-label="Main navigation">
-      <a href="#discover">The idea</a>
-      <a class="promo-nav-cta" href="#updates">Contact us</a>
-    </nav>
-  </div>
-</header>
-<main id="main">
-  <section class="promo-hero" aria-labelledby="promo-title">
-    <div class="promo-art" aria-hidden="true"></div>
-    <div class="promo-copy">
-      <p class="promo-kicker">Coming soon</p>
-      <h1 id="promo-title">Look a little <span>closer.</span></h1>
-      <p class="promo-support">Sometimes the smallest detail changes the whole picture.</p>
-      <a class="promo-hero-cta" href="#updates">Contact us</a>
-    </div>
-  </section>
-  <section class="promo-idea" id="discover" aria-labelledby="discover-heading">
-    <div class="promo-idea-copy">
-      <p class="promo-idea-kicker">Everyday journeys, real experiences</p>
-      <h2 id="discover-heading">What does your next chapter look like?</h2>
-      <p class="promo-idea-description">Everyone has a different path. A few quick choices can help us better understand everyday experiences with work, learning and opportunities.</p>
-      <button class="promo-hero-cta promo-share" type="button" id="share-experience" data-open-questionnaire>Share your experience <span aria-hidden="true">→</span></button>
-      <p class="promo-share-status" role="status" id="share-status"></p>
-    </div>
-    <div class="promo-idea-photo">
-      <img src="assets/next-chapter-reference.png" width="1672" height="941" loading="lazy" alt="A woman writing in a notebook at a sunlit desk.">
-    </div>
-  </section>
-  <section class="promo-updates" id="updates" aria-labelledby="updates-heading">
-    <div class="promo-updates-copy">
-      <p class="promo-idea-kicker">Stay in the loop</p>
-      <h2 id="updates-heading">Curious about what comes next?</h2>
-      <p>Get occasional SnapshotCV updates.</p>
-    </div>
-    <form class="promo-updates-form" id="updates-form" autocomplete="off">
-      <label class="promo-email-label" for="updates-email">Email for SCV updates</label>
-      <input id="updates-email" type="email" aria-describedby="updates-note" placeholder="you@example.com" maxlength="254" required>
-      <label class="promo-updates-consent">
-        <input type="checkbox" required>
-        <span>I’d like to receive occasional SCV updates.</span>
-      </label>
-      <button class="promo-hero-cta promo-interest" type="submit">I’m interested <span aria-hidden="true">→</span></button>
-      <p class="promo-updates-note" id="updates-note">Demo only. Use a sample email address.</p>
-      <p class="promo-share-status" id="updates-status" role="status"></p>
-    </form>
-  </section>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>SCV | Reviewer access</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100svh; display: grid; place-items: center; background: #faf7ff; color: #21144b; font: 1rem/1.5 system-ui, sans-serif; }
+  main { width: min(26rem, calc(100% - 2rem)); padding: 2rem; border: 1px solid #ded1ee; border-radius: 16px; background: white; }
+  h1 { margin: 0 0 .4em; font-size: 1.6rem; line-height: 1.2; }
+  label, input { display: block; }
+  input { width: 100%; margin: .4rem 0 1rem; padding: .65rem; border: 1px solid #675779; border-radius: 8px; font: inherit; }
+  button { border: 0; border-radius: 8px; background: #3b079e; color: white; padding: .65rem 1rem; font: inherit; cursor: pointer; }
+  [role=status]:empty { margin: 0; }
+  iframe { position: fixed; inset: 0; border: 0; width: 100%; height: 100%; background: white; }
+</style>
+<main>
+  <h1>SCV promotional preview</h1>
+  <p>Enter your reviewer access code to open this preview.</p>
+  <form>
+    <label for="code">Access code</label>
+    <input id="code" type="password" autocomplete="off" required>
+    <button type="submit">Open preview</button>
+  </form>
+  <p id="status" role="status"></p>
 </main>
-<footer class="promo-footer">
-  <div class="promo-footer-brand">
-    <a class="promo-wordmark" href="#top" aria-label="SnapshotCV home">
-      <img src="assets/snapshotcv-transparent-wordmark.png" alt="" loading="lazy">
-    </a>
-    <p>Look a little closer. · Coming soon.</p>
-  </div>
-  <nav aria-label="Footer navigation">
-    <a href="#share-experience" data-open-questionnaire>Share your experience</a>
-    <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
-  </nav>
-  <small>Internal review only</small>
-</footer>
-<dialog class="promo-survey" id="experience" aria-labelledby="experience-title">
-  <form method="dialog" class="promo-survey-close">
-    <button type="submit" aria-label="Close questionnaire">×</button>
-  </form>
-  <h2 id="experience-title">Tell us a little about yours.</h2>
-  <p>Start with three quick questions. There are two more if you want to share more. You can skip anything you would rather not answer.</p>
-  <form method="dialog" autocomplete="off" id="experienceForm">
-
-<fieldset><legend>1. Which best describes you?</legend><div class="scv-choice-grid">
-<label class="scv-choice"><input name="identity" type="radio" value="Student"/><span>Student</span></label>
-<label class="scv-choice"><input name="identity" type="radio" value="Recent graduate"/><span>Recent graduate</span></label>
-<label class="scv-choice"><input name="identity" type="radio" value="Working professional"/><span>Working professional</span></label>
-<label class="scv-choice"><input name="identity" type="radio" value="Changing direction"/><span>Changing direction</span></label>
-<label class="scv-choice"><input name="identity" type="radio" value="Recruiting or supporting others"/><span>Helping others find opportunities</span></label>
-<label class="scv-choice"><input name="identity" type="radio" value="Something else"/><span>Something else</span></label>
-</div></fieldset>
-<fieldset><legend>2. What are you trying to do right now?</legend><div class="scv-choice-grid">
-<label class="scv-choice"><input name="goal" type="radio" value="Find work or opportunities"/><span>Find work or opportunities</span></label>
-<label class="scv-choice"><input name="goal" type="radio" value="Learn or build experience"/><span>Learn or build experience</span></label>
-<label class="scv-choice"><input name="goal" type="radio" value="Explore a change"/><span>Explore a change</span></label>
-<label class="scv-choice"><input name="goal" type="radio" value="Support or find people"/><span>Support or find people</span></label>
-<label class="scv-choice"><input name="goal" type="radio" value="Something else"/><span>Something else</span></label>
-</div></fieldset>
-<fieldset><legend>3. What's been the trickiest part, if anything?</legend><div class="scv-choice-grid">
-<label class="scv-choice"><input name="challenge" type="radio" value="Finding suitable opportunities"/><span>Finding suitable opportunities</span></label>
-<label class="scv-choice"><input name="challenge" type="radio" value="Getting responses"/><span>Getting responses</span></label>
-<label class="scv-choice"><input name="challenge" type="radio" value="Explaining abilities or experience"/><span>Explaining what I can do</span></label>
-<label class="scv-choice"><input name="challenge" type="radio" value="Knowing what to do next"/><span>Knowing what to do next</span></label>
-<label class="scv-choice"><input name="challenge" type="radio" value="Nothing difficult"/><span>Nothing in particular</span></label>
-<label class="scv-choice"><input name="challenge" type="radio" value="Something else"/><span>Something else</span></label>
-</div></fieldset>
-<details class="scv-more-questions" id="moreQuestions">
-<summary><span class="scv-more-label">Show 2 more questions</span><span class="scv-more-hint">About what you tried and whether it helped</span><span class="scv-more-chevron" aria-hidden="true">⌄</span></summary>
-<div class="scv-more-content"><fieldset><legend>4. What have you tried so far?</legend><div class="scv-choice-grid">
-<label class="scv-choice"><input name="attempt" type="radio" value="Online platforms"/><span>Websites or online platforms</span></label>
-<label class="scv-choice"><input name="attempt" type="radio" value="Direct contact"/><span>Applying or reaching out directly</span></label>
-<label class="scv-choice"><input name="attempt" type="radio" value="Personal connections"/><span>Asking people I know</span></label>
-<label class="scv-choice"><input name="attempt" type="radio" value="Learning"/><span>Learning or improving skills</span></label>
-<label class="scv-choice"><input name="attempt" type="radio" value="Nothing yet"/><span>Nothing yet</span></label>
-<label class="scv-choice"><input name="attempt" type="radio" value="Something else"/><span>Something else</span></label>
-</div></fieldset>
-<fieldset><legend>5. Has what you've tried helped?</legend><div class="scv-choice-grid">
-<label class="scv-choice"><input name="helpful" type="radio" value="Yes"/><span>Yes</span></label>
-<label class="scv-choice"><input name="helpful" type="radio" value="A little"/><span>A little</span></label>
-<label class="scv-choice"><input name="helpful" type="radio" value="No"/><span>Not really</span></label>
-<label class="scv-choice"><input name="helpful" type="radio" value="Not tried or unsure"/><span>Not sure / haven't tried yet</span></label>
-</div></fieldset></div>
-</details>
-<details class="scv-optional-details"><summary>Want to tell us what happened? <span class="scv-optional">Optional</span></summary><div class="scv-field"><label for="recent-experience">Anything else you'd like to share?</label><textarea class="scv-text-input" id="recent-experience" maxlength="1000" name="experience" placeholder="A short example is fine. No personal information needed." rows="3"></textarea></div></details>
-<button class="promo-hero-cta" type="submit" value="finished">Finish <span aria-hidden="true">→</span></button>
-
-<p class="scv-note">Demonstration only. Answers are not sent or saved. Please don't enter personal information.</p>
-  </form>
-</dialog>
 <script>
-  const questionnaire = document.getElementById('experience');
-  const shareStatus = document.getElementById('share-status');
-
-  document.querySelectorAll('[data-open-questionnaire]').forEach(trigger => {
-    trigger.addEventListener('click', event => {
-      event.preventDefault();
-      questionnaire.returnValue = '';
-      shareStatus.textContent = '';
-      questionnaire.showModal();
-    });
-  });
-
-  questionnaire.addEventListener('close', () => {
-    if (questionnaire.returnValue === 'finished') {
-      document.getElementById('experienceForm').reset();
-      questionnaire.querySelectorAll('details').forEach(detail => { detail.open = false; });
-      shareStatus.textContent = 'Thanks for trying the questionnaire.';
+  const form = document.querySelector('form');
+  const button = form.querySelector('button');
+  const status = document.getElementById('status');
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const code = document.getElementById('code').value.trim();
+    if (!/^[A-Za-z0-9_-]{43}$/.test(code)) {
+      status.textContent = 'Check your access code and try again.';
+      return;
+    }
+    button.disabled = true;
+    status.textContent = 'Opening preview…';
+    try {
+      const response = await fetch('preview.enc');
+      if (!response.ok) throw new Error('fetch');
+      const encrypted = new Uint8Array(await response.arrayBuffer());
+      const bytes = Uint8Array.from(atob(code.replace(/-/g, '+').replace(/_/g, '/') + '='), ch => ch.charCodeAt(0));
+      const key = await crypto.subtle.importKey('raw', bytes, 'AES-GCM', false, ['decrypt']);
+      const page = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: encrypted.subarray(0, 12) }, key, encrypted.subarray(12));
+      const frame = document.createElement('iframe');
+      frame.title = 'SCV promotional preview';
+      frame.setAttribute('sandbox', 'allow-scripts allow-forms');
+      frame.src = URL.createObjectURL(new Blob([page], { type: 'text/html;charset=utf-8' }));
+      frame.addEventListener('load', () => URL.revokeObjectURL(frame.src), { once: true });
+      form.reset();
+      document.querySelector('main').replaceWith(frame);
+    } catch (error) {
+      status.textContent = error.name === 'OperationError'
+        ? 'That access code did not work. Try again.'
+        : 'The preview could not load. Refresh and try again.';
+      button.disabled = false;
     }
   });
-  const updatesForm = document.getElementById('updates-form');
-  const updatesStatus = document.getElementById('updates-status');
-
-  updatesForm.addEventListener('input', () => { updatesStatus.textContent = ''; });
-  updatesForm.addEventListener('submit', event => {
-    event.preventDefault();
-    updatesForm.reset();
-    updatesStatus.textContent = 'Thanks for trying the signup preview. No email or preferences were saved.';
-  });
 </script>
-</body>
 </html>
