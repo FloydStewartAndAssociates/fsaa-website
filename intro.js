@@ -1,11 +1,11 @@
 (() => {
   const intro = document.getElementById('site-intro');
-  const emblem = intro.querySelector('.intro-emblem');
-  const tie = document.querySelector('.hero-tie-logo');
+  const hero = document.querySelector('.hero');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const seenKey = 'fsaa-trace-intro-seen';
-  const duration = 2350;
-  let flight;
+  const duration = 4800;
+  let reveal;
+  let entranceTimer;
   let trigger;
   let originalScroll;
 
@@ -20,32 +20,37 @@
     trigger = button;
     originalScroll = button ? window.scrollY : undefined;
     window.scrollTo({ top: 0, behavior: 'instant' });
+    hero.classList.remove('hero-entering');
+    hero.classList.add('hero-awaiting-entrance');
+    intro.style.setProperty('--intro-duration', `${duration}ms`);
+    hero.style.setProperty('--intro-duration', `${duration}ms`);
     intro.showModal();
+    intro.dispatchEvent(new Event('lapel-reveal'));
     try { sessionStorage.setItem(seenKey, '1'); }
     catch { /* The intro can still play without storage. */ }
 
-    const start = emblem.getBoundingClientRect();
-    const target = tie.getBoundingClientRect();
-    const x = target.left + (target.width - start.width) / 2 - start.left;
-    const y = target.top + (target.height - start.height) / 2 - start.top;
-    const from = 'translate(-50%, -50%)';
-    flight = emblem.animate([
-      { transform: from, offset: 0 },
-      { transform: from, offset: .65, easing: 'cubic-bezier(.45, 0, .22, 1)' },
-      { transform: `${from} translate(${x}px, ${y}px) scale(${target.width / start.width})` },
-    ], { duration, fill: 'forwards' });
-    flight.onfinish = () => intro.close();
+    reveal = intro.animate([
+      { opacity: 1 },
+      { opacity: 1, offset: .69 },
+      { opacity: 0 },
+    ], { duration, easing: 'linear', fill: 'forwards' });
+    entranceTimer = setTimeout(enterHero, duration - 540);
+    reveal.onfinish = () => intro.close();
+  }
+
+  function enterHero() {
+    hero.classList.remove('hero-awaiting-entrance');
+    if (!motion.matches) hero.classList.add('hero-entering');
   }
 
   intro.addEventListener('close', () => {
-    flight?.cancel();
+    reveal?.cancel();
+    reveal = undefined;
+    clearTimeout(entranceTimer);
+    if (hero.classList.contains('hero-awaiting-entrance')) enterHero();
     if (trigger) {
       window.scrollTo({ top: originalScroll, behavior: 'instant' });
       trigger.focus({ preventScroll: true });
-    } else {
-      const heading = document.getElementById('hero-title');
-      heading.tabIndex = -1;
-      heading.focus({ preventScroll: true });
     }
     trigger = undefined;
   });
@@ -67,4 +72,5 @@
 
   const mode = new URLSearchParams(location.search).get('intro');
   if (mode === 'replay' || (mode !== 'skip' && !location.hash && !hasSeenIntro())) play();
+  else if (!motion.matches && !location.hash) hero.classList.add('hero-entering');
 })();

@@ -1,54 +1,64 @@
 (() => {
   const track = document.querySelector('.brand-track');
+  const carousel = track.closest('.brand-carousel');
   const slides = [...track.children];
-  const previous = document.querySelector('.brand-prev');
-  const next = document.querySelector('.brand-next');
+  const previous = carousel.querySelector('.brand-prev');
+  const next = carousel.querySelector('.brand-next');
   const indicators = document.querySelector('.brand-dots');
-  const mobile = matchMedia('(max-width: 760px)');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let positions = [];
-  let current = 0;
+  let current;
 
-  function sync() {
-    const left = track.scrollLeft;
-    current = positions.reduce((closest, position, index) =>
-      Math.abs(position - left) < Math.abs(positions[closest] - left) ? index : closest, 0);
-    slides.forEach((slide, index) => {
-      slide.classList.toggle('brand-slide-outside', index < current || index > current + 1);
-    });
-    previous.disabled = current === 0;
-    next.disabled = current === positions.length - 1;
-    [...indicators.children].forEach((button, index) => {
-      button.setAttribute('aria-current', String(index === current));
-    });
-  }
+  const dots = slides.map((slide, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-label', `Show ${slide.querySelector('strong').textContent}`);
+    button.addEventListener('click', () => go(index));
+    return button;
+  });
 
   function go(index) {
-    track.scrollTo({ left: positions[index], behavior: reduced.matches ? 'instant' : 'smooth' });
+    const activeLinkHasFocus = slides[current]?.contains(document.activeElement);
+    current = (index + slides.length) % slides.length;
+    slides.forEach((slide, position) => {
+      const offset = (position - current + slides.length) % slides.length;
+      slide.dataset.position = offset === 0 ? 'active' :
+        offset === 1 ? 'next' : offset === slides.length - 1 ? 'previous' : 'outside';
+      slide.inert = offset !== 0;
+      dots[position].setAttribute('aria-current', String(offset === 0));
+    });
+    if (activeLinkHasFocus) track.focus({ preventScroll: true });
   }
 
-  function layout() {
-    const maximum = track.scrollWidth - track.clientWidth;
-    const last = slides.length - (mobile.matches ? 1 : 2);
-    positions = slides.slice(0, last + 1).map(slide =>
-      Math.min(maximum, slide.offsetLeft - slides[0].offsetLeft));
-    if (indicators.childElementCount !== positions.length) {
-      indicators.replaceChildren(...positions.map((_, index) => {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.setAttribute('aria-label', `Show brand ${index + 1}`);
-        button.addEventListener('click', () => go(index));
-        return button;
-      }));
-    }
-    sync();
+  function showInsights() {
+    if (location.hash === '#insights') go(slides.findIndex(slide => slide.id === 'insights'));
   }
 
   previous.addEventListener('click', () => go(current - 1));
   next.addEventListener('click', () => go(current + 1));
-  track.addEventListener('scroll', sync, { passive: true });
+  track.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    go(current + (event.key === 'ArrowRight' ? 1 : -1));
+  });
+
+  let touchStart;
+  track.addEventListener('touchstart', event => {
+    const [touch] = event.touches;
+    touchStart = event.touches.length === 1 ? { x: touch.clientX, y: touch.clientY } : undefined;
+  }, { passive: true });
+  track.addEventListener('touchend', event => {
+    if (!touchStart) return;
+    const [touch] = event.changedTouches;
+    const horizontal = touch.clientX - touchStart.x;
+    const vertical = touch.clientY - touchStart.y;
+    touchStart = undefined;
+    if (Math.abs(horizontal) > Math.max(45, Math.abs(vertical) * 1.5)) go(current + (horizontal < 0 ? 1 : -1));
+  }, { passive: true });
+  track.addEventListener('touchcancel', () => { touchStart = undefined; }, { passive: true });
+
+  indicators.replaceChildren(...dots);
+  carousel.classList.add('is-prism');
   previous.hidden = next.hidden = false;
-  new ResizeObserver(layout).observe(track);
-  mobile.addEventListener('change', layout);
-  layout();
+  go(1);
+  showInsights();
+  window.addEventListener('hashchange', showInsights);
 })();

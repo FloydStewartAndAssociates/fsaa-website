@@ -10,119 +10,21 @@
   overflow: hidden;
   border: 0;
   background: transparent;
-  color: var(--cream);
+  color: #fff4e7;
 }
+
 .site-intro::backdrop { background: transparent; }
 html:has(.site-intro[open]) { overflow: hidden; }
+html:has(.site-intro[open]) body { background-color: #0d070e; }
+.site-intro:focus { outline: none; }
 
-.intro-curtain {
+.intro-name {
   position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse at 52% 47%, #14465b, transparent 53%),
-    radial-gradient(ellipse at 72% 72%, #31184d, transparent 60%),
-    #080f20;
-  animation: intro-reveal 2.35s ease both;
-}
-
-.intro-orbits {
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(0deg, transparent 0 5px, #74cce80c 5px 6px);
-  mask-image: radial-gradient(ellipse at center, #000, transparent 72%);
-}
-
-.intro-emblem {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: clamp(150px, 28vw, 350px);
-  aspect-ratio: 350 / 208;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-}
-
-.intro-emblem-mark {
-  position: absolute;
-  inset: 0;
-  mask: url("assets/fsaa-emblem.svg") center / contain no-repeat;
-  background: #ed55b9;
-  animation: intro-pink 2.35s linear both;
-}
-
-/* The rings share the emblem's flight, but stay outside the logo mask. */
-.intro-signal {
-  position: absolute;
-  inset: 50% auto auto 50%;
-  width: 161%;
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-  animation: intro-signal-reveal 2.35s ease both;
-}
-
-.intro-wireframe,
-.intro-dial {
-  position: absolute;
-}
-
-.intro-wireframe {
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  stroke: #87ddf3;
-  stroke-width: .45;
-  opacity: .44;
-  animation: intro-wireframe-turn 1.65s ease-out both;
-}
-
-.intro-dial {
-  inset: 13%;
-  border-radius: 50%;
-  background: conic-gradient(
-    #88e4fc 0deg 62deg, transparent 65deg 86deg,
-    #88e4fc 89deg 164deg, transparent 167deg 187deg,
-    #6ecdeb 190deg 259deg, transparent 262deg 287deg,
-    #88e4fc 290deg 335deg, transparent 338deg
-  );
-  mask-image: radial-gradient(closest-side, transparent 61%, #000 62% 65%, transparent 66% 74%, #000 75% 78%, transparent 79% 86%, #000 87% 94%, transparent 95%);
-  animation: intro-signal-turn 1.8s cubic-bezier(.2,.65,.35,1) both;
-}
-
-.intro-signal::after {
-  position: absolute;
-  inset: 47% -42% auto;
-  height: 6%;
-  background: radial-gradient(ellipse, #e2faff, #6bd9f77a 18%, #65cce81f 45%, transparent 72%);
-  animation: intro-signal-light 2.35s ease both;
-  content: "";
-}
-
-@keyframes intro-signal-reveal {
-  0% { opacity: 0; transform: translate(-50%, -50%) scale(.52); }
-  24%, 60% { opacity: .95; transform: translate(-50%, -50%) scale(1); }
-  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.1); }
-}
-
-@keyframes intro-wireframe-turn {
-  from { transform: rotate(-26deg); }
-  to { transform: rotate(26deg); }
-}
-
-@keyframes intro-signal-turn {
-  from { transform: rotate(-72deg); }
-  to { transform: rotate(155deg); }
-}
-
-@keyframes intro-signal-light {
-  0%, 30%, 76%, 100% { opacity: 0; transform: scaleX(.3); }
-  44% { opacity: .84; transform: scaleX(1); }
-}
-
-.intro-emblem-sweep {
-  position: absolute;
-  inset: -90%;
-  background: conic-gradient(transparent 0deg, #ff72d52e 19deg, #ff85df 35deg, #fff4fc 43deg, transparent 52deg);
-  animation: intro-trace 1.17s .46s linear both;
+  bottom: max(6svh, env(safe-area-inset-bottom));
+  left: max(6.7vw, env(safe-area-inset-left));
+  font-size: clamp(14px, 1.25vw, 22px);
+  font-weight: 600;
+  letter-spacing: .015em;
 }
 
 .intro-replay {
@@ -135,18 +37,157 @@ html:has(.site-intro[open]) { overflow: hidden; }
   cursor: pointer;
 }
 
-@keyframes intro-reveal {
-  0%, 58% { opacity: 1; }
-  94%, 100% { opacity: 0; }
-}
-@keyframes intro-pink {
-  0%, 26% { opacity: 0; }
-  48%, 100% { opacity: 1; background-color: #ed55b9; }
-}
-@keyframes intro-trace {
-  0% { opacity: 0; transform: rotate(-44deg); }
-  10%, 82% { opacity: 1; }
-  100% { opacity: 0; transform: rotate(316deg); }
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.hero-awaiting-entrance) .site-header { opacity: 0; }
+  html:has(.hero-entering) .site-header {
+    animation: intro-navbar-arrive 520ms ease-out backwards;
+  }
+  html:has(.hero-entering) .site-header:focus-within { animation: none; }
+
+  @keyframes intro-navbar-arrive {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
 }
 
-body:has(.site-intro[open]) .hero-tie-logo { opacity: 0; }
+.site-intro {
+  --intro-focus-x: 81.5%;
+  --intro-focus-y: 37%;
+}
+
+.intro-curtain {
+  background: radial-gradient(ellipse at var(--intro-focus-x) var(--intro-focus-y),
+    #17081205 0%, #19091446 19%, #110711c9 51%, #0d070e 84%);
+  animation: intro-exposure var(--intro-duration) ease both;
+}
+
+.intro-optics {
+  position: absolute;
+  left: var(--intro-focus-x);
+  top: var(--intro-focus-y);
+  width: clamp(116px, 15vw, 240px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ff91c650, transparent 48%);
+  animation: intro-optics var(--intro-duration) ease both;
+}
+
+.intro-optics::before,
+.intro-optics::after {
+  content: "";
+  position: absolute;
+  border-radius: inherit;
+}
+
+.intro-optics::before {
+  inset: 0;
+  background: conic-gradient(from 20deg, #ffb9db 0 3deg, transparent 3deg 34deg,
+    #ff6eb2 34deg 70deg, transparent 70deg 165deg, #ffb9db 165deg 169deg,
+    transparent 169deg 207deg, #f35b9b 207deg 244deg, transparent 244deg);
+  mask: radial-gradient(closest-side, transparent calc(100% - 1px), #000 calc(100% - 1px));
+  animation: intro-aperture var(--intro-duration) cubic-bezier(.19,.71,.3,1) both;
+}
+
+.intro-optics::after {
+  inset: 12%;
+  border: 1px solid #ef80b44d;
+  border-inline-color: transparent;
+  rotate: -24deg;
+}
+
+.intro-name {
+  animation: intro-wordmark var(--intro-duration) ease both;
+}
+
+html:has(.site-intro[open]) .hero .hero-art {
+  transform-origin: var(--intro-focus-x, 81.5%) var(--intro-focus-y, 37%);
+  animation: intro-pullback var(--intro-duration) cubic-bezier(.3,.12,.25,1) both;
+}
+
+@media (max-width: 760px) {
+  .site-intro, .hero {
+    --intro-focus-x: 77%;
+    --intro-focus-y: 31%;
+  }
+
+  .intro-curtain {
+    background-image: linear-gradient(#0d070e 17%, transparent 34%),
+      radial-gradient(ellipse at var(--intro-focus-x) var(--intro-focus-y),
+        #17081205 0%, #19091446 19%, #110711c9 51%, #0d070e 84%);
+  }
+}
+
+@keyframes intro-exposure {
+  0% { opacity: 1; background-color: #100710; }
+  22% { opacity: 1; background-color: transparent; }
+  68% { opacity: .86; }
+  100% { opacity: 0; }
+}
+
+@keyframes intro-optics {
+  0%, 9% { opacity: 0; scale: 1.2; }
+  26% { opacity: .9; scale: 1; }
+  45% { opacity: .68; scale: .86; }
+  63%, 100% { opacity: 0; scale: .65; }
+}
+
+@keyframes intro-aperture {
+  from { rotate: -75deg; }
+  to { rotate: 20deg; }
+}
+
+@keyframes intro-wordmark {
+  0%, 30% { opacity: 0; translate: 0 8px; }
+  53%, 72% { opacity: 1; translate: 0 0; }
+  91%, 100% { opacity: 0; }
+}
+
+.intro-name {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.5vw, 22px);
+  font-size: clamp(17px, 2.1vw, 34px);
+  font-weight: 700;
+  letter-spacing: -.035em;
+}
+
+.intro-monogram {
+  width: clamp(40px, 4.6vw, 72px);
+  aspect-ratio: 350 / 208;
+  flex: none;
+  mask: url("assets/fsaa-emblem.svg") center / contain no-repeat;
+  background: linear-gradient(135deg, #ffe0ee, #ef64af 55%, #9c1c66);
+  filter: drop-shadow(0 0 10px #ff40967a);
+}
+
+.intro-flare {
+  position: absolute;
+  left: var(--intro-focus-x);
+  top: var(--intro-focus-y);
+  width: min(70vw, 880px);
+  height: 24px;
+  translate: -50% -50%;
+  rotate: -42deg;
+  background: radial-gradient(ellipse, #fff1f9 0%, #ff90c6 8%, #ff468d82 23%, transparent 64%);
+  mix-blend-mode: screen;
+  animation: intro-ignition var(--intro-duration) ease both;
+}
+
+@keyframes intro-ignition {
+  0%, 14% { opacity: 0; scale: .18 .35; }
+  23% { opacity: .85; scale: .82 1; }
+  32%, 100% { opacity: 0; scale: 1.15 .45; }
+}
+
+@media (max-width: 899px) {
+  .intro-flare { opacity: 0; animation: none; }
+}
+
+@keyframes intro-pullback {
+  0% { transform: scale(2.35); }
+  25% { transform: scale(2.06); }
+  49% { transform: scale(1.27); }
+  81%, 100% { transform: scale(1); }
+}
