@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Everyday Food Study | Reviewer access</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100svh; display: grid; place-items: center; background: #faf7ff; color: #21144b; font: 1rem/1.5 system-ui, sans-serif; }
+  main { width: min(26rem, calc(100% - 2rem)); padding: 2rem; border: 1px solid #ded1ee; border-radius: 16px; background: white; }
+  h1 { margin: 0 0 .4em; font-size: 1.6rem; line-height: 1.2; }
+  label, input { display: block; }
+  input { width: 100%; margin: .4rem 0 1rem; padding: .65rem; border: 1px solid #675779; border-radius: 8px; font: inherit; }
+  button { border: 0; border-radius: 8px; background: #3b079e; color: white; padding: .65rem 1rem; font: inherit; cursor: pointer; }
+  [role=status]:empty { margin: 0; }
+  iframe { position: fixed; inset: 0; border: 0; width: 100%; height: 100%; background: white; }
+</style>
+<main>
+  <h1>Everyday Food Study questionnaire draft</h1>
+  <p>Enter your reviewer access code to open this preview.</p>
+  <form>
+    <label for="code">Access code</label>
+    <input id="code" type="password" autocomplete="off" required>
+    <button type="submit">Open preview</button>
+  </form>
+  <p id="status" role="status"></p>
+</main>
+<script>
+  const form = document.querySelector('form');
+  const button = form.querySelector('button');
+  const status = document.getElementById('status');
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const code = document.getElementById('code').value.trim();
+    if (!/^[A-Za-z0-9_-]{43}$/.test(code)) {
+      status.textContent = 'Check your access code and try again.';
+      return;
+    }
+    button.disabled = true;
+    status.textContent = 'Opening preview…';
+    try {
+      const response = await fetch('preview.enc');
+      if (!response.ok) throw new Error('fetch');
+      const encrypted = new Uint8Array(await response.arrayBuffer());
+      const bytes = Uint8Array.from(atob(code.replace(/-/g, '+').replace(/_/g, '/') + '='), ch => ch.charCodeAt(0));
+      const key = await crypto.subtle.importKey('raw', bytes, 'AES-GCM', false, ['decrypt']);
+      const page = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: encrypted.subarray(0, 12) }, key, encrypted.subarray(12));
+      const frame = document.createElement('iframe');
+      frame.title = 'Everyday Food Study questionnaire draft';
+      frame.setAttribute('sandbox', 'allow-scripts allow-popups allow-popups-to-escape-sandbox');
+      frame.src = URL.createObjectURL(new Blob([page], { type: 'text/html;charset=utf-8' }));
+      frame.addEventListener('load', () => URL.revokeObjectURL(frame.src), { once: true });
+      form.reset();
+      document.querySelector('main').replaceWith(frame);
+    } catch (error) {
+      status.textContent = error.name === 'OperationError'
+        ? 'That access code did not work. Try again.'
+        : 'The preview could not load. Refresh and try again.';
+      button.disabled = false;
+    }
+  });
+</script>
+</html>
