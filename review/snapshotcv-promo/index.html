@@ -39,7 +39,7 @@
     button.disabled = true;
     status.textContent = 'Opening preview…';
     try {
-      const response = await fetch('preview.enc');
+      const response = await fetch('preview.enc?v=restored-design');
       if (!response.ok) throw new Error('fetch');
       const encrypted = new Uint8Array(await response.arrayBuffer());
       const bytes = Uint8Array.from(atob(code.replace(/-/g, '+').replace(/_/g, '/') + '='), ch => ch.charCodeAt(0));
