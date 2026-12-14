@@ -30,11 +30,11 @@
     </div>
   </header>
   <main id="main-content" tabindex="-1">
-    <section class="hero" aria-labelledby="hero-title">
+    <section class="hero hero-plum-preview" aria-labelledby="hero-title">
       <div class="hero-art" aria-hidden="true">
         <div class="executive-artwork">
-          <img class="executive-photo" src="assets/executive-suit.jpg" alt="" fetchpriority="high" width="1672" height="941">
-          <div class="executive-stage"></div>
+          <img class="executive-photo" src="assets/plum-leadership-concept.webp" alt="" fetchpriority="high" width="1673" height="940">
+          <span class="executive-pin"><img src="assets/fsaa-emblem.svg" alt=""></span>
         </div>
       </div>
       <div class="hero-copy">
@@ -174,16 +174,6 @@
     </div>
   </dialog>
   <script src="intro.js?v=crystal-sequence" defer></script>
-  <script type="module">
-    const motion = matchMedia('(prefers-reduced-motion: no-preference)');
-    function loadStory() {
-      if (!motion.matches) return;
-      motion.removeEventListener('change', loadStory);
-      import('./assets/hero-story.js?v=glass-console').then(({ startHeroStory }) => startHeroStory()).catch(() => {});
-    }
-    motion.addEventListener('change', loadStory);
-    loadStory();
-  </script>
   <script src="brands.js?v=prism-carousel" defer></script>
   <script src="contact.js" defer></script>
   <script src="navigation.js" defer></script>
