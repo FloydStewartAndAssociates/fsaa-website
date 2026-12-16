@@ -191,3 +191,21 @@ html:has(.site-intro[open]) .hero .hero-art {
   49% { transform: scale(1.27); }
   81%, 100% { transform: scale(1); }
 }
+
+.intro-curtain { position: absolute; inset: 0; }
+.intro-finale {
+  position: absolute;
+  width: clamp(125px, 17vw, 250px);
+  top: 50%; left: 50%; translate: -50% -50%;
+  filter: drop-shadow(0 5px 30px #fc47af55);
+  animation: emblem-finale var(--intro-duration) ease both;
+}
+@keyframes emblem-finale {
+  0%, 54% {opacity:0; scale:.85}
+  73%, 100% {opacity:1; scale:1}
+}
+.site-intro::backdrop {animation: finale-backdrop var(--intro-duration,4800ms) ease both}
+@keyframes finale-backdrop {
+  0%, 50%, 100% {background:transparent}
+  68%, 86% {background:#130817}
+}

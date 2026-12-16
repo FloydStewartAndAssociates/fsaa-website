@@ -31,7 +31,7 @@
 
     reveal = intro.animate([
       { opacity: 1 },
-      { opacity: 1, offset: .69 },
+      { opacity: 1, offset: .88 },
       { opacity: 0 },
     ], { duration, easing: 'linear', fill: 'forwards' });
     entranceTimer = setTimeout(enterHero, duration - 540);
@@ -61,15 +61,11 @@
   replay.textContent = 'Replay intro';
   replay.hidden = motion.matches;
   replay.addEventListener('click', () => play(replay));
-  document.querySelector('.footer-meta').append(replay);
+  document.querySelector('.footer-meta')?.append(replay);
   motion.addEventListener('change', () => {
     replay.hidden = motion.matches;
     if (motion.matches && intro.open) intro.close();
   });
-  window.addEventListener('resize', () => {
-    if (intro.open) intro.close();
-  });
-
   const mode = new URLSearchParams(location.search).get('intro');
   if (mode === 'replay' || (mode !== 'skip' && !location.hash && !hasSeenIntro())) play();
   else if (!motion.matches && !location.hash) hero.classList.add('hero-entering');
