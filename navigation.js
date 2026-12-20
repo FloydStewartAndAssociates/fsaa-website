@@ -1,6 +1,6 @@
 const menuToggle = document.querySelector('.nav-toggle');
 const headerMenu = document.querySelector('#header-menu');
-const mobileHeader = matchMedia('(max-width: 820px)');
+const mobileHeader = matchMedia('(max-width: 899px)');
 
 function setMenuOpen(open) {
   headerMenu.classList.toggle('is-open', open);
