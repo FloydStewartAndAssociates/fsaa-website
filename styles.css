@@ -908,7 +908,7 @@ main:has(.contact) + .site-footer .footer-meta {
   .about-copy .about-intro { font-size: 16px; line-height: 1.45; }
 }
 
-/* Keep the sweep in the photo's coordinate system through responsive crops. */
+/* Keep the glow in the photo's coordinate system through responsive crops. */
 .lapel-light {
   position: absolute;
   inset: 0;
@@ -919,17 +919,31 @@ main:has(.contact) + .site-footer .footer-meta {
   stroke: #fff5fc;
   stroke-width: 3;
   stroke-linecap: round;
-  stroke-dasharray: 17 140;
-  stroke-dashoffset: -31;
   opacity: .65;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .lapel-light path { animation: lapel-sweep 2.6s linear infinite; }
+  .lapel-light path { animation: lapel-pulse 2.1s ease-in-out infinite; }
   .lapel-light { opacity: 1; }
 }
 .lapel-light path { filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 7px #ff319d) drop-shadow(0 0 14px #ff1493); }
-@keyframes lapel-sweep {
-  from { stroke-dashoffset: 26; opacity: 0; }
-  22%, 70% { opacity: 1; }
-  to { stroke-dashoffset: -126; opacity: 0; }
+@keyframes lapel-pulse {
+  0%, 100% { opacity: .48; stroke-width: 2.5; }
+  50% { opacity: 1; stroke-width: 5; }
+}
+.lapel-flare {
+  display: none;
+  stroke: white;
+  stroke-width: 8;
+  stroke-dasharray: 21 150;
+  filter: drop-shadow(0 0 5px white) drop-shadow(0 0 12px #ff39b2);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lapel-flare {
+    display: block;
+    animation: lapel-rise 2.1s linear infinite;
+  }
+}
+@keyframes lapel-rise {
+  from { stroke-dashoffset: 22; }
+  to { stroke-dashoffset: -101; }
 }
