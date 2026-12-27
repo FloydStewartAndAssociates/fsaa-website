@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>FSaA | Homepage draft</title>
-  <link rel="stylesheet" href="styles.css?v=responsive18">
+  <link rel="stylesheet" href="styles.css?v=brands19">
   <link rel="stylesheet" href="footer.css?v=responsive18">
   <link rel="stylesheet" href="intro.css?v=emblem17">
+  <link rel="stylesheet" href="assistant.css">
 </head>
 <body id="fsaa-page-top">
   <header class="site-header" id="top">
@@ -106,21 +107,30 @@
             </a>
           </li>
           <li class="brand-slide">
-            <div class="brand-card">
+            <a class="brand-card" href="https://ziamestewart.com/">
               <img src="assets/brand-ziame.webp" loading="lazy" decoding="async" alt="">
-              <span class="brand-card-copy"><span><strong>Ziame Stewart</strong><small>A music and performance brand.</small></span></span>
-            </div>
+              <span class="brand-card-copy">
+                <span><strong>Ziame Stewart</strong><small>A music and performance brand.</small></span>
+                <span class="brand-card-arrow" aria-hidden="true">Visit Ziame Stewart <span>→</span></span>
+              </span>
+            </a>
           </li>
           <li class="brand-slide">
             <div class="brand-card">
               <img src="assets/brand-streaming.webp" loading="lazy" decoding="async" alt="">
-              <span class="brand-card-copy"><span><strong>Streaming &amp; media</strong><small>Potential connected activity. Direction still to be confirmed.</small></span></span>
+              <span class="brand-card-copy">
+                <span><strong>Streaming &amp; media</strong><small>Potential connected activity. Direction still to be confirmed.</small></span>
+                <button type="button" class="brand-card-arrow" disabled>Coming Soon</button>
+              </span>
             </div>
           </li>
           <li class="brand-slide" id="insights">
             <div class="brand-card">
               <img src="assets/brand-floyd.webp" loading="lazy" decoding="async" alt="">
-              <span class="brand-card-copy"><span><strong>Floyd &amp; entrepreneurship</strong><small>Proposed founder-led insights and experiences.</small></span></span>
+              <span class="brand-card-copy">
+                <span><strong>Floyd &amp; entrepreneurship</strong><small>Proposed founder-led insights and experiences.</small></span>
+                <button type="button" class="brand-card-arrow" disabled>Coming Soon</button>
+              </span>
             </div>
           </li>
         </ul>
@@ -156,16 +166,50 @@
     </section>
   </main>
   <script src="footer.js?v=plum-footer"></script>
-  <dialog id="feedback" aria-labelledby="feedback-title">
-    <form method="dialog">
-      <button class="feedback-close" value="cancel" formnovalidate aria-label="Close feedback">×</button>
-      <h2 id="feedback-title">3 optional questions</h2>
-      <p>Preview only. Answers stay on this page and are cleared when you close it.</p>
-      <label>What is the main business challenge or opportunity you are exploring?<input name="business"></label>
-      <label>What makes it hard to show your work, experience or potential?<input name="talent"></label>
-      <label>What frustrates you most when ordering food online?<input name="food"></label>
-      <button class="contact-submit" value="done">Done</button>
-    </form>
+  <button id="ask-launch" aria-haspopup="dialog" aria-controls="ask" hidden>Ask FSaA</button>
+  <dialog id="ask" aria-labelledby="ask-title">
+    <header>
+      <svg aria-hidden="true" width="42" height="42" viewBox="-20 -20 40 40" fill="#ff56c8">
+        <path id="ask-petal" d="M0 0C-23 1-22-22-9-16Q0-12 0 0"/>
+        <use href="#ask-petal" transform="rotate(90)"/><use href="#ask-petal" transform="rotate(180)"/><use href="#ask-petal" transform="rotate(270)"/>
+      </svg>
+      <div><strong id="ask-title">Ask FSaA</strong><small>AI assistant</small></div>
+      <button aria-label="Close assistant" id="ask-close">×</button>
+    </header>
+    <section id="ask-chat">
+      <div id="ask-scroll">
+        <h2 tabindex="-1">How can I help?</h2>
+        <p>Find a brand, explore our studies or contact the team.</p>
+        <div id="ask-options">
+          <button data-topic="brands"><svg viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Explore our brands</button>
+          <button data-topic="quiz"><svg viewBox="0 0 24 24"><path d="M8 4H4v18h16V4h-4M8 2h8v5H8zM8 12l2 2 5-5M8 18h8"/></svg>Take a quiz</button>
+          <button data-topic="contact"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2zM2 5l10 8L22 5"/></svg>Contact the team</button>
+        </div>
+        <button id="ask-start" class="pink">Answer 3 optional questions</button>
+        <div role="log" aria-label="Conversation"></div>
+      </div>
+      <form id="ask-form">
+        <input aria-label="Ask a question" placeholder="Ask a question…" maxlength="400" autocomplete="off" required>
+        <button class="pink" aria-label="Send question">↑</button>
+      </form>
+    </section>
+    <section id="ask-review" hidden>
+      <h2 tabindex="-1">Review your feedback</h2>
+      <p>Only the answers below will go into your email draft. You choose whether to send it to Marketing.</p>
+      <div id="ask-summary"></div>
+      <button class="pink" id="ask-draft">Prepare email draft ↗</button>
+      <button id="ask-discard">Clear answers and return to chat</button>
+    </section>
+    <section id="ask-feedback" hidden>
+      <button id="ask-back">← Back to chat</button>
+      <div id="ask-progress"></div>
+      <div id="ask-steps" aria-hidden="true"><i></i><i></i><i></i></div>
+      <h2 tabindex="-1" id="ask-question"></h2>
+      <textarea aria-labelledby="ask-question" aria-describedby="ask-note" placeholder="Your answer…" maxlength="300"></textarea>
+      <small id="ask-note">Please leave out personal details. Nothing is sent automatically.</small>
+      <div id="ask-controls"><button id="ask-skip">Skip question</button><button class="pink" id="ask-next">Next →</button></div>
+      <button id="ask-end">End feedback</button>
+    </section>
   </dialog>
   <dialog id="site-intro" class="site-intro" aria-label="FSaA introduction">
     <div class="intro-curtain" aria-hidden="true"></div>
@@ -179,7 +223,8 @@
   </dialog>
   <script src="intro.js?v=emblem17" defer></script>
   <script src="brands.js?v=prism-carousel" defer></script>
-  <script src="contact.js" defer></script>
+  <script src="contact.js?v=assistant1" defer></script>
+  <script src="assistant.js" defer></script>
   <script src="navigation.js?v=responsive18" defer></script>
 </body>
 </html>

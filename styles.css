@@ -436,6 +436,14 @@ body { margin: 0; min-height: 100vh; }
   font-size: clamp(12px, .9vw, 18px);
   font-weight: 750;
 }
+.brand-card-arrow:disabled {
+  border: 1px solid currentColor;
+  color: #fff0e2;
+  background: #280e21cc;
+  font-family: inherit;
+  opacity: 1;
+  cursor: default;
+}
 .brand-card[href]:hover .brand-card-arrow { background: #ffb6d8; }
 .brand-carousel > button {
   position: relative;
@@ -554,8 +562,8 @@ body { margin: 0; min-height: 100vh; }
   box-shadow: inset 0 1px 12px #f88ab433, 0 10px 24px #05020682, 0 0 28px #f468a82b;
   color-scheme: dark;
 }
-.contact-form label, #feedback label { display: grid; gap: 6px; margin-bottom: 18px; font-weight: 700; }
-.contact-form :is(input, select, textarea), #feedback input {
+.contact-form label { display: grid; gap: 6px; margin-bottom: 18px; font-weight: 700; }
+.contact-form :is(input, select, textarea) {
   width: 100%;
   padding: 10px 4px;
   min-height: 44px;
@@ -575,7 +583,7 @@ body { margin: 0; min-height: 100vh; }
 .contact-form textarea { resize: vertical; }
 .contact-form select option { background: #301121; color: #fff4e7; }
 .contact-form label:last-of-type { margin-bottom: 14px; }
-.contact-submit, .feedback-trigger, .feedback-close {
+.contact-submit, .feedback-trigger {
   color: var(--ink);
   font: inherit;
   font-weight: 750;
@@ -613,17 +621,7 @@ body { margin: 0; min-height: 100vh; }
 .contact .contact-submit:hover { background: #a12665; }
 
 #enquiry-status:empty { display: none; }
-#feedback {
-  width: min(560px, calc(100% - 32px));
-  max-height: calc(100% - 32px);
-  padding: clamp(20px, 4vw, 36px);
-  border: 1px solid var(--ink);
-  color: var(--ink);
-  background: var(--cream);
-}
-#feedback::backdrop { background: rgb(5 5 6 / .55); }
-.feedback-close { float: right; min-width: 44px; min-height: 44px; border: 0; background: transparent; font-size: 24px; }
-.contact :focus-visible, #feedback :focus-visible, .nav-cta:focus-visible {
+.contact :focus-visible, .nav-cta:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
@@ -892,7 +890,7 @@ main:has(.contact) + .site-footer .footer-meta {
 @media (max-width: 899px) {
   .brands { padding-block: 44px 36px; }
   .contact { gap: 20px; }
-  .contact-form :is(input, select, textarea), #feedback input { font-size: 16px; min-height: 46px; }
+  .contact-form :is(input, select, textarea) { font-size: 16px; min-height: 46px; }
   .contact-form label { margin-bottom: 18px; }
 }
 @media (max-width: 500px) {

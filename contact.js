@@ -21,7 +21,3 @@ enquiry.addEventListener('submit', (event) => {
   status.textContent = 'Review your draft in your email app before sending.';
   window.location.href = `mailto:${marketingInbox}?subject=${subject}&body=${body}`;
 });
-
-const feedback = document.querySelector('#feedback');
-document.querySelector('#open-feedback').addEventListener('click', () => feedback.showModal());
-feedback.addEventListener('close', () => feedback.querySelector('form').reset());
