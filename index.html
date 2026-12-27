@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="styles.css?v=lapel22">
   <link rel="stylesheet" href="footer.css?v=responsive18">
   <link rel="stylesheet" href="intro.css?v=emblem17">
-  <link rel="stylesheet" href="assistant.css">
+  <link rel="stylesheet" href="assistant.css?v=welcome1">
 </head>
 <body id="fsaa-page-top">
   <header class="site-header" id="top">
@@ -147,7 +147,6 @@
         <p class="about-label">Let’s work together</p>
         <h2 id="contact-title">Start a Conversation.</h2>
         <p>Have a business challenge, idea or opportunity? Let’s explore how we can work together.</p>
-        <button type="button" class="feedback-trigger" id="open-feedback">Answer 3 optional questions <span aria-hidden="true">→</span></button>
       </div>
       <form class="contact-form" id="enquiry-form">
         <label>Your name<input name="name" autocomplete="name" required></label>
@@ -170,7 +169,7 @@
     </section>
   </main>
   <script src="footer.js?v=plum-footer"></script>
-  <button id="ask-launch" aria-haspopup="dialog" aria-controls="ask" hidden>Ask FSaA</button>
+  <button id="ask-launch" aria-haspopup="dialog" aria-controls="ask" hidden>Ask FSaA<span id="ask-welcome" aria-hidden="true" hidden>Hi! 👋 Have a question about FSaA?</span></button>
   <dialog id="ask" aria-labelledby="ask-title">
     <header>
       <svg aria-hidden="true" width="42" height="42" viewBox="-20 -20 40 40" fill="#ff56c8">
@@ -228,7 +227,7 @@
   <script src="intro.js?v=emblem17" defer></script>
   <script src="brands.js?v=prism-carousel" defer></script>
   <script src="contact.js?v=assistant1" defer></script>
-  <script src="assistant.js" defer></script>
+  <script src="assistant.js?v=welcome1" defer></script>
   <script src="navigation.js?v=responsive18" defer></script>
 </body>
 </html>

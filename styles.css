@@ -583,7 +583,7 @@ body { margin: 0; min-height: 100vh; }
 .contact-form textarea { resize: vertical; }
 .contact-form select option { background: #301121; color: #fff4e7; }
 .contact-form label:last-of-type { margin-bottom: 14px; }
-.contact-submit, .feedback-trigger {
+.contact-submit {
   color: var(--ink);
   font: inherit;
   font-weight: 750;
@@ -604,19 +604,8 @@ body { margin: 0; min-height: 100vh; }
 .contact-submit:hover {
   background: #81116e;
 }
-.feedback-trigger {
-  margin-top: 12px;
-  min-height: 44px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  text-decoration: underline;
-  text-decoration-color: var(--orchid);
-  text-underline-offset: .25em;
-}
 .contact-note, #enquiry-status { font-size: 14px; line-height: 1.45; }
 .contact-note { color: #e8cddc; }
-.contact .feedback-trigger { color: inherit; text-decoration-color: #ec85b6; }
 .contact .contact-submit { background: #8b1d57; }
 .contact .contact-submit:hover { background: #a12665; }
 

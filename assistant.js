@@ -164,5 +164,29 @@
   }
   get('launch').hidden = false;
   get('launch').onclick = openAssistant;
-  document.getElementById('open-feedback').onclick = () => { openAssistant(); showQuestion(); };
+  const welcome = get('welcome');
+  const intro = document.getElementById('site-intro');
+  const seenKey = 'fsaa-welcome-seen';
+  let welcomeTimer;
+  function dismissWelcome() {
+    window.removeEventListener('scroll', dismissWelcome);
+    clearTimeout(welcomeTimer);
+    welcome.hidden = true;
+    try { sessionStorage.setItem(seenKey, '1'); } catch { /* Storage is optional. */ }
+  }
+  function scheduleWelcome() {
+    try { if (sessionStorage.getItem(seenKey)) return; } catch { /* Once per page. */ }
+    welcomeTimer = setTimeout(() => {
+      if (dialog.open || intro.open) return;
+      welcome.hidden = false;
+      window.addEventListener('scroll', dismissWelcome, { once: true, passive: true });
+      welcomeTimer = setTimeout(dismissWelcome, 6000);
+    }, 900);
+  }
+  get('launch').addEventListener('click', dismissWelcome);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !welcome.hidden) dismissWelcome();
+  });
+  if (intro.open) intro.addEventListener('close', scheduleWelcome, { once: true });
+  else scheduleWelcome();
 })();
