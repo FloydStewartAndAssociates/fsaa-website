@@ -34,7 +34,9 @@
   <iframe title="Everyday Food Study"></iframe>
 </dialog>
 <script src="study-host.js"></script>
+<script src="../preview-loader.js?v=email1"></script>
 <script>
+  const getPreview = preparePreview('preview.enc?v=email1', document.getElementById('code'));
   const form = document.querySelector('form');
   const button = form.querySelector('button');
   const status = document.getElementById('status');
@@ -48,9 +50,7 @@
     button.disabled = true;
     status.textContent = 'Opening preview…';
     try {
-      const response = await fetch('preview.enc');
-      if (!response.ok) throw new Error('fetch');
-      const encrypted = new Uint8Array(await response.arrayBuffer());
+      const encrypted = await getPreview();
       const bytes = Uint8Array.from(atob(code.replace(/-/g, '+').replace(/_/g, '/') + '='), ch => ch.charCodeAt(0));
       const key = await crypto.subtle.importKey('raw', bytes, 'AES-GCM', false, ['decrypt']);
       const page = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: encrypted.subarray(0, 12) }, key, encrypted.subarray(12));
@@ -58,6 +58,7 @@
       frame.title = 'LWC promotional preview';
       frame.setAttribute('sandbox', 'allow-scripts allow-forms');
       connectStudy(frame);
+      connectSubscription(frame, 'lwc-promo');
       frame.src = URL.createObjectURL(new Blob([page], { type: 'text/html;charset=utf-8' }));
       frame.addEventListener('load', () => URL.revokeObjectURL(frame.src), { once: true });
       form.reset();
@@ -65,7 +66,7 @@
     } catch (error) {
       status.textContent = error.name === 'OperationError'
         ? 'That access code did not work. Try again.'
-        : 'The preview could not load. Refresh and try again.';
+        : 'The preview could not load. Try again when connected.';
       button.disabled = false;
     }
   });
