@@ -17,6 +17,7 @@
     </div>
     <div class="footer-meta">
       <small>© 2026 Floyd Stewart &amp; Associates</small>
+      ${document.getElementById('enquiry-form') ? '<button type="button" class="fs-privacy" aria-haspopup="dialog" aria-controls="fs-policy">Privacy policy</button>' : ''}
       <small>Internal review only</small>
     </div>
   </footer>`);

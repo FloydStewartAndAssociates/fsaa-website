@@ -166,11 +166,11 @@
         <label>Your message<textarea name="message" rows="4" required></textarea></label>
         <button class="contact-submit" type="submit">Prepare enquiry email <span class="arrow" aria-hidden="true">↗</span></button>
         <p class="contact-note">Opens a draft in your email app for review. This preview uses the Marketing inbox for internal testing.</p>
-        <p role="status" id="enquiry-status"></p>
+        <button type="button" class="fs-privacy" aria-haspopup="dialog" aria-controls="fs-policy">Privacy policy</button><p role="status" id="enquiry-status"></p>
       </form>
     </section>
   </main>
-  <script src="footer.js?v=plum-footer"></script>
+  <script src="footer.js?v=privacy1"></script>
   <button id="ask-launch" aria-haspopup="dialog" aria-controls="ask" hidden>Ask FSaA<span id="ask-welcome" aria-hidden="true" hidden>Hi! 👋 Have a question about FSaA?</span></button>
   <dialog id="ask" aria-labelledby="ask-title">
     <header>
@@ -191,7 +191,7 @@
           <button data-topic="contact"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2zM2 5l10 8L22 5"/></svg>Contact the team</button>
         </div>
         <button id="ask-start" class="pink">Answer 3 optional questions</button>
-        <div role="log" aria-label="Conversation"></div>
+        <button type="button" class="fs-privacy" aria-haspopup="dialog" aria-controls="fs-policy">Privacy policy</button><div role="log" aria-label="Conversation"></div>
       </div>
       <form id="ask-form">
         <input aria-label="Ask a question" placeholder="Ask a question…" maxlength="400" autocomplete="off" required>
@@ -231,5 +231,40 @@
   <script src="contact.js?v=assistant1" defer></script>
   <script src="assistant.js?v=welcome2" defer></script>
   <script src="navigation.js?v=responsive18" defer></script>
+<style>
+button.fs-privacy{display:inline-flex;align-items:center;justify-content:center;min-height:44px;width:auto;padding:6px 4px;background:transparent;color:inherit;border:0;box-shadow:none;font:600 14px/1.4 system-ui;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#fs-policy{margin:auto;position:fixed;inset:0;box-sizing:border-box;width:min(600px,94vw);height:auto;max-height:88vh;max-height:88dvh;overflow:auto;overscroll-behavior:contain;border:none;border-radius:18px;background:#fff;color:#252033;padding:0;text-align:left;box-shadow:0 10px 60px #16062240;font:16px/1.55 system-ui;overflow-wrap:anywhere}
+#fs-policy:not([open]){display:none}
+#fs-policy[open]{display:block}
+#fs-policy::backdrop{background:#160822aa}
+#fs-policy .policy-head{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 5%;background:white;border-bottom:1px solid #ddd}
+#fs-policy .policy-body{padding:4px 5% 20px}
+#fs-policy :is(h2,h3,p,a){font:inherit;color:inherit;letter-spacing:normal;text-transform:none;max-width:none;line-height:1.55;text-align:left;margin:12px 0}
+#fs-policy h2{font-size:21px;font-weight:750;margin:0}
+#fs-policy h3{font-size:18px;font-weight:700;margin:24px 0 4px}
+#fs-policy a{color:#553090;text-decoration:underline;overflow-wrap:anywhere;white-space:normal}
+#fs-policy button{font:600 15px system-ui;color:white;background:#352048;border:0;border-radius:24px;padding:10px 16px;width:auto;min-height:44px;cursor:pointer}
+</style>
+<dialog id="fs-policy" aria-labelledby="fs-policy-title">
+<div class="policy-head"><h2 id="fs-policy-title">Privacy policy</h2><button type="button" autofocus>Close</button></div>
+<div class="policy-body"><p><strong>FSaA Corporate</strong> · 1 January 2027 · Review draft</p>
+<p>Floyd Stewart &amp; Associates is responsible for your personal information on this site.</p>
+<h3>Enquiries and Ask FSaA</h3>
+<p>The assistant handles questions on this page. This tab remembers whether the welcome prompt and introduction have appeared. You can skip the three feedback questions.</p>
+<p>Preparing an enquiry passes your name, address, topic and message to your email app. Preparing feedback includes the answers you reviewed. You decide whether to send the draft. Marketing uses messages you send to answer enquiries and improve this site. We rely on our legitimate interests in responding and improving our service. We keep correspondence as needed to handle the request and any follow-up.</p><h3>Hosting and site operation</h3>
+<p>GitHub Pages hosts this site. Our hosting providers receive connection details such as IP address, browser and request time to serve pages and prevent misuse. We rely on our legitimate interests in running a reliable site and protecting it from abuse.</p><h3>Your choices and rights</h3>
+<p>Contact <a href="mailto:marketing@floydstewartandassociates.co.uk">marketing@floydstewartandassociates.co.uk</a> to ask for access, correction, deletion, restriction or a portable copy of your data, or to object to processing. These rights depend on the circumstances. You can also complain to the UK Information Commissioner’s Office at ico.org.uk.</p>
+</div></dialog>
+<script>
+(() => {
+  const policy = document.getElementById('fs-policy');
+  policy.querySelector('button').onclick = () => policy.close();
+  document.addEventListener('click', event => {
+    if (!event.target.closest('button.fs-privacy')) return;
+    policy.showModal();
+    policy.scrollTop = 0;
+  });
+})();
+</script>
 </body>
 </html>
