@@ -86,3 +86,10 @@ body:has(#ask[open]) { overflow: hidden; }
 @keyframes ask-hello {
   from { opacity: 0; transform: translateY(6px); }
 }
+
+/* Leave space below the hero action for the first-visit greeting. */
+@media (max-width: 899px) {
+  .hero { padding-bottom: 132px; }
+  #ask-launch { bottom: max(18px, env(safe-area-inset-bottom), var(--ask-offset, 0px)); }
+  #ask-welcome { padding: 10px 14px; bottom: calc(100% + 8px); font-size: 14px; }
+}

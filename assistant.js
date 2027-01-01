@@ -174,11 +174,27 @@
     welcome.hidden = true;
     try { sessionStorage.setItem(seenKey, '1'); } catch { /* Storage is optional. */ }
   }
+  const hero = document.querySelector('.hero');
+  const launcher = get('launch');
+  function placeLauncher() {
+    // On tall phones the next section is already visible behind the launcher.
+    const offset = window.scrollY < 1 ? window.innerHeight - hero.getBoundingClientRect().bottom + 10 : 0;
+    launcher.style.setProperty('--ask-offset', Math.max(0, offset) + 'px');
+  }
+  placeLauncher();
+  new ResizeObserver(placeLauncher).observe(hero);
+  window.addEventListener('resize', placeLauncher);
+  window.addEventListener('scroll', placeLauncher, { passive: true });
   function scheduleWelcome() {
     try { if (sessionStorage.getItem(seenKey)) return; } catch { /* Once per page. */ }
     welcomeTimer = setTimeout(() => {
-      if (dialog.open || intro.open) return;
+      if (dialog.open || intro.open || window.scrollY > 0) return;
       welcome.hidden = false;
+      const action = hero.querySelector('.hero-cta');
+      if (window.innerWidth < 900 && welcome.getBoundingClientRect().top < action.getBoundingClientRect().bottom) {
+        welcome.hidden = true;
+        return;
+      }
       window.addEventListener('scroll', dismissWelcome, { once: true, passive: true });
       welcomeTimer = setTimeout(dismissWelcome, 6000);
     }, 900);
